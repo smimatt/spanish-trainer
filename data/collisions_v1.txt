@@ -1,0 +1,44 @@
+Collision report for words_source_v1.csv
+
+== Duplicate english_normalized (39 groups) ==
+  "answer": responder, respuesta
+  "attack": ataque, atacar
+  "be": ser, estar
+  "begin": empezar, comenzar
+  "boy": chico, muchacho
+  "change": cambiar, cambio
+  "company": empresa, compañía
+  "control": control, controlar
+  "doctor": doctor, médico
+  "end": fin, final
+  "fear": miedo, temer
+  "finish": acabar, terminar
+  "have": haber, tener
+  "help": ayudar, ayuda
+  "husband": esposo, marido
+  "know": saber, conocer
+  "leave": dejar, salir, partir
+  "love": amor, amar
+  "matter": importar, asunto
+  "murder": asesinar, asesinato
+  "need": necesitar, necesidad
+  "place": lugar, sitio
+  "position": puesto, cargo, posición
+  "result": resultar, resultado
+  "return": volver, regresar, devolver
+  "room": habitación, cuarto
+  "send": enviar, mandar
+  "stop": detener, parar
+  "study": estudio, estudiar
+  "teacher": profesor, maestro
+  "throw": echar, tirar
+  "time": vez, tiempo
+  "try": tratar, intentar, probar
+  "understand": entender, comprender
+  "use": usar, utilizar
+  "walk": andar, caminar
+  "way": manera, modo
+  "wish": desear, deseo
+  "work": trabajo, trabajar, funcionar, obra
+
+== Duplicate spanish (0 groups) ==

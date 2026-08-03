@@ -1,0 +1,501 @@
+spanish,english,part_of_speech,gender,frequency_rank,notes
+ser,to be,verb,,1,"permanent/inherent traits, identity, time"
+estar,to be,verb,,2,"location, temporary states"
+haber,to have,verb,,3,"auxiliary verb; also means ""there is/are"" (hay)"
+tener,to have,verb,,4,possession
+ir,to go,verb,,5,
+hacer,to do,verb,,6,"also means ""to make"""
+poder,to be able to,verb,,7,"""can"""
+decir,to say,verb,,8,
+querer,to want,verb,,9,"also means ""to love"" (people)"
+ver,to see,verb,,10,
+saber,to know,verb,,11,"facts/information, not people"
+creer,to believe,verb,,12,
+dar,to give,verb,,13,
+deber,to owe,verb,,14,"also used as ""must/should"" + infinitive"
+vez,time,noun,f,15,"an occurrence, e.g. ""una vez"" = one time"
+dejar,to leave,verb,,16,"also ""to let/allow"""
+hablar,to speak,verb,,17,
+pasar,to pass,verb,,18,"also ""to happen"""
+sentir,to feel,verb,,19,
+pensar,to think,verb,,20,
+esperar,to wait,verb,,21,"also ""to hope"""
+día,day,noun,m,22,ends in -a but masculine
+año,year,noun,m,23,
+padre,father,noun,m,24,
+venir,to come,verb,,25,
+gracias,thanks,noun,f,26,"plural noun, usually used as an exclamation"
+cosa,thing,noun,f,27,
+señor,mister,noun,m,28,"also ""sir"", polite form of address"
+mirar,to look,verb,,29,"""to look at"""
+hombre,man,noun,m,30,
+tiempo,time,noun,m,31,"also ""weather"""
+necesitar,to need,verb,,32,
+casa,house,noun,f,33,
+llevar,to carry,verb,,34,"also ""to wear"""
+encontrar,to find,verb,,35,
+volver,to return,verb,,36,
+llamar,to call,verb,,37,
+parecer,to seem,verb,,38,
+verdad,truth,noun,f,39,
+vida,life,noun,f,40,
+tomar,to take,verb,,41,
+quedar,to remain,verb,,42,"also ""to stay"", reflexive quedarse"
+llegar,to arrive,verb,,43,
+chico,boy,noun,m,44,
+poner,to put,verb,,45,
+oír,to hear,verb,,46,
+noche,night,noun,f,47,
+hijo,son,noun,m,48,
+salir,to leave,verb,,49,"""to go out"""
+favor,favor,noun,m,50,
+gustar,to like,verb,,51,"literally ""to please"" (me gusta = I like it)"
+seguir,to follow,verb,,52,"also ""to continue"""
+amigo,friend,noun,m,53,
+papá,dad,noun,m,54,
+conocer,to know,verb,,55,"people, places; be familiar with"
+trabajo,work,noun,m,56,
+mujer,woman,noun,f,57,
+parte,part,noun,f,58,
+acuerdo,agreement,noun,m,59,de acuerdo = agreed/OK
+escuchar,to listen,verb,,60,
+momento,moment,noun,m,61,
+matar,to kill,verb,,62,
+mundo,world,noun,m,63,
+gente,people,noun,f,64,"singular noun, takes singular verb"
+niño,child,noun,m,65,"""boy"" specifically; niña = girl"
+hora,hour,noun,f,66,
+buscar,to look for,verb,,67,
+problema,problem,noun,m,68,ends in -a but masculine
+lugar,place,noun,m,69,
+ayudar,to help,verb,,70,
+perder,to lose,verb,,71,
+persona,person,noun,f,72,"always feminine, even referring to a man"
+tipo,type,noun,m,73,"colloquially also ""guy"""
+entender,to understand,verb,,74,
+acabar,to finish,verb,,75,
+tratar,to try,verb,,76,"also ""to treat/deal with"""
+trabajar,to work,verb,,77,
+morir,to die,verb,,78,
+dinero,money,noun,m,79,
+mañana,morning,noun,f,80,"as an adverb, ""mañana"" alone means ""tomorrow"""
+hermano,brother,noun,m,81,
+vivir,to live,verb,,82,
+valer,to be worth,verb,,83,
+mano,hand,noun,f,84,ends in -o but feminine
+caso,case,noun,m,85,
+nombre,name,noun,m,86,
+entrar,to enter,verb,,87,
+forma,shape,noun,f,88,"also ""form/way"""
+empezar,to begin,verb,,89,
+conseguir,to get,verb,,90,"""to achieve/obtain"""
+pedir,to ask for,verb,,91,
+intentar,to try,verb,,92,
+traer,to bring,verb,,93,
+importar,to matter,verb,,94,"also ""to import"" (goods)"
+cuenta,bill,noun,f,95,"also ""account"" (bank, counting)"
+razón,reason,noun,f,96,tener razón = to be right
+preguntar,to ask,verb,,97,to ask a question
+terminar,to finish,verb,,98,
+idea,idea,noun,f,99,
+suponer,to suppose,verb,,100,
+pasado,past,noun,m,101,
+recordar,to remember,verb,,102,
+semana,week,noun,f,103,
+cambiar,to change,verb,,104,
+familia,family,noun,f,105,
+usar,to use,verb,,106,
+policía,police,noun,f,107,"the force; ""un/una policía"" means a police officer"
+comer,to eat,verb,,108,
+sacar,to take out,verb,,109,
+mantener,to maintain,verb,,110,
+país,country,noun,m,111,
+contar,to count,verb,,112,"also ""to tell (a story)"""
+minuto,minute,noun,m,113,
+olvidar,to forget,verb,,114,
+historia,history,noun,f,115,"also ""story"""
+amor,love,noun,m,116,
+lado,side,noun,m,117,
+manera,way,noun,f,118,"""manner"""
+cabeza,head,noun,f,119,
+punto,point,noun,m,120,
+mes,month,noun,m,121,
+ciudad,city,noun,f,122,
+preocupar,to worry,verb,,123,reflexive preocuparse = to worry (oneself)
+ganar,to win,verb,,124,"also ""to earn"""
+tío,uncle,noun,m,125,"colloquially ""guy/dude"""
+puerta,door,noun,f,126,
+palabra,word,noun,f,127,
+ojo,eye,noun,m,128,
+agua,water,noun,f,129,"takes ""el"" in singular but is feminine"
+medio,middle,noun,m,130,"also ""half"", ""means"""
+abrir,to open,verb,,131,
+jugar,to play,verb,,132,
+loco,crazy person,noun,m,133,"madman; also used as adjective ""crazy"""
+ocurrir,to occur,verb,,134,"""to happen"""
+fin,end,noun,m,135,
+pagar,to pay,verb,,136,
+camino,path,noun,m,137,"""way, road"""
+esposo,husband,noun,m,138,
+permitir,to allow,verb,,139,
+recibir,to receive,verb,,140,
+pregunta,question,noun,f,141,
+leer,to read,verb,,142,
+significar,to mean,verb,,143,
+suceder,to happen,verb,,144,
+muerte,death,noun,f,145,
+millón,million,noun,m,146,
+dormir,to sleep,verb,,147,
+realidad,reality,noun,f,148,
+caer,to fall,verb,,149,
+enviar,to send,verb,,150,
+acercar,to bring closer,verb,,151,"usually reflexive ""acercarse"" = to approach"
+equipo,team,noun,m,152,"also ""equipment"""
+ayuda,help,noun,f,153,
+cuerpo,body,noun,m,154,
+jefe,boss,noun,m,155,
+presidente,president,noun,m,156,
+mover,to move,verb,,157,
+comprar,to buy,verb,,158,
+gobierno,government,noun,m,159,
+comenzar,to begin,verb,,160,
+viejo,old man,noun,m,161,"also used as adjective ""old"""
+tierra,earth,noun,f,162,"also ""land, ground"""
+número,number,noun,m,163,
+final,end,noun,m,164,
+regresar,to return,verb,,165,
+grupo,group,noun,m,166,
+guerra,war,noun,f,167,
+cariño,affection,noun,m,168,"also a term of endearment, ""darling"""
+echar,to throw,verb,,169,"also ""to pour, to kick out"""
+clase,class,noun,f,170,
+arma,weapon,noun,f,171,"takes ""el"" in singular but is feminine"
+convertir,to convert,verb,,172,reflexive convertirse = to become
+cara,face,noun,f,173,
+tocar,to touch,verb,,174,"also ""to play (an instrument)"""
+juego,game,noun,m,175,
+escribir,to write,verb,,176,
+meter,to put in,verb,,177,
+doctor,doctor,noun,m,178,
+corazón,heart,noun,m,179,
+detener,to stop,verb,,180,"also ""to arrest"""
+decidir,to decide,verb,,181,
+suerte,luck,noun,f,182,
+libro,book,noun,m,183,
+correr,to run,verb,,184,
+funcionar,to work,verb,,185,"""to function"""
+luz,light,noun,f,186,
+miedo,fear,noun,m,187,
+modo,way,noun,m,188,"""mode, manner"""
+relación,relationship,noun,f,189,
+cambio,change,noun,m,190,
+derecho,right,noun,m,191,"legal/entitlement; also ""law"" (field of study)"
+presentar,to present,verb,,192,"also ""to introduce"""
+prueba,proof,noun,f,193,"also ""test"""
+existir,to exist,verb,,194,
+sentido,sense,noun,m,195,"""meaning"""
+orden,order,noun,m,196,"sequence/tidiness; ""la orden"" (f) means a command or religious order"
+perro,dog,noun,m,197,
+vuelta,turn,noun,f,198,"also ""return, walk"""
+mostrar,to show,verb,,199,
+subir,to go up,verb,,200,"""to climb, to upload"""
+coche,car,noun,m,201,
+servir,to serve,verb,,202,
+sentar,to sit down,verb,,203,"usually reflexive ""sentarse"""
+salvar,to save,verb,,204,
+fuerza,strength,noun,f,205,"""force"""
+sistema,system,noun,m,206,ends in -a but masculine
+explicar,to explain,verb,,207,
+levantar,to lift,verb,,208,"""to raise""; reflexive levantarse = to get up"
+considerar,to consider,verb,,209,
+paso,step,noun,m,210,
+asegurar,to ensure,verb,,211,"""to assure"""
+aceptar,to accept,verb,,212,
+quitar,to remove,verb,,213,"""to take away"""
+plan,plan,noun,m,214,
+calle,street,noun,f,215,
+pueblo,town,noun,m,216,"also ""people, nation"""
+cuidado,care,noun,m,217,"""caution""; ¡cuidado! = watch out!"
+partido,match,noun,m,218,"sports match; also ""political party"""
+fiesta,party,noun,f,219,
+amar,to love,verb,,220,
+coger,to grab,verb,,221,"""to take, to catch"" (vulgar meaning in Mexico/parts of Latin America)"
+disparar,to shoot,verb,,222,
+disculpar,to excuse,verb,,223,"""to forgive""; disculpe = excuse me"
+pie,foot,noun,m,224,
+beber,to drink,verb,,225,
+frente,forehead,noun,f,226,"""el frente"" (m) means ""front/battlefront"""
+escuela,school,noun,f,227,
+sangre,blood,noun,f,228,
+oportunidad,opportunity,noun,f,229,
+muchacho,boy,noun,m,230,"""young man"""
+situación,situation,noun,f,231,
+política,politics,noun,f,232,"also ""policy"""
+ley,law,noun,f,233,
+vender,to sell,verb,,234,
+teléfono,telephone,noun,m,235,
+malo,bad guy,noun,m,236,"villain; also used as adjective ""bad"""
+perdonar,to forgive,verb,,237,
+aparecer,to appear,verb,,238,
+servicio,service,noun,m,239,
+novio,boyfriend,noun,m,240,
+casar,to marry,verb,,241,reflexive casarse = to get married
+puesto,position,noun,m,242,"""job, stall"""
+dólar,dollar,noun,m,243,
+recuerdo,memory,noun,m,244,"also ""souvenir"""
+lograr,to achieve,verb,,245,
+robar,to steal,verb,,246,
+seguridad,security,noun,f,247,
+prometer,to promise,verb,,248,
+enseñar,to teach,verb,,249,"also ""to show"""
+obra,work,noun,f,250,"""of art/literature""; also ""construction site"""
+descubrir,to discover,verb,,251,
+andar,to walk,verb,,252,
+película,movie,noun,f,253,
+lista,list,noun,f,254,
+sonar,to sound,verb,,255,"""to ring"""
+referir,to refer,verb,,256,usually reflexive referirse
+vino,wine,noun,m,257,
+centro,center,noun,m,258,
+asunto,matter,noun,m,259,"""issue"""
+encantar,to delight,verb,,260,"""me encanta"" = I love it"
+embargo,embargo,noun,m,261,"mostly used in the phrase ""sin embargo"" (however)"
+imaginar,to imagine,verb,,262,
+información,information,noun,f,263,
+habitación,room,noun,f,264,
+aprender,to learn,verb,,265,
+falta,lack,noun,f,266,"also ""foul"" (sports)"
+cielo,sky,noun,m,267,"also ""heaven"""
+realizar,to carry out,verb,,268,"false friend: does not mean ""to realize"" (become aware); that's ""darse cuenta"""
+negocio,business,noun,m,269,
+sueño,dream,noun,m,270,"also ""sleep, sleepiness"""
+capitán,captain,noun,m,271,
+comida,food,noun,f,272,
+bebé,baby,noun,m,273,
+voz,voice,noun,f,274,
+foto,photo,noun,f,275,
+par,pair,noun,m,276,
+paz,peace,noun,f,277,
+confiar,to trust,verb,,278,
+culpa,fault,noun,f,279,"""blame"""
+cerrar,to close,verb,,280,
+ofrecer,to offer,verb,,281,
+noticia,news item,noun,f,282,"plural ""noticias"" = the news"
+bajar,to go down,verb,,283,"""to lower, to download"""
+desear,to wish,verb,,284,"""to desire"""
+callar,to be quiet,verb,,285,reflexive callarse = to shut up
+música,music,noun,f,286,
+diablo,devil,noun,m,287,
+resto,rest,noun,m,288,"""remainder"""
+cuidar,to take care of,verb,,289,
+médico,doctor,noun,m,290,physician
+carta,letter,noun,f,291,
+preparar,to prepare,verb,,292,
+programa,program,noun,m,293,ends in -a but masculine
+sitio,place,noun,m,294,"""site"""
+campo,field,noun,m,295,"also ""countryside"""
+elegir,to choose,verb,,296,
+desaparecer,to disappear,verb,,297,
+mentir,to lie,verb,,298,
+romper,to break,verb,,299,
+invitar,to invite,verb,,300,
+obtener,to obtain,verb,,301,
+molestar,to bother,verb,,302,
+cama,bed,noun,f,303,
+utilizar,to use,verb,,304,
+abuelo,grandfather,noun,m,305,
+parar,to stop,verb,,306,
+viaje,trip,noun,m,307,
+demonio,demon,noun,m,308,
+tirar,to throw,verb,,309,"in Spain also ""to pull"" (colloquial)"
+despertar,to wake up,verb,,310,
+resultar,to result,verb,,311,"""to turn out"""
+oficina,office,noun,f,312,
+continuar,to continue,verb,,313,
+responder,to answer,verb,,314,
+acción,action,noun,f,315,
+línea,line,noun,f,316,
+agente,agent,noun,m,317,"common-gender noun; can be ""la agente"" for a woman"
+papel,paper,noun,m,318,"also ""role"""
+aire,air,noun,m,319,
+arreglar,to fix,verb,,320,
+principio,beginning,noun,m,321,"also ""principle"""
+empresa,company,noun,f,322,"""business, firm"""
+director,director,noun,m,323,
+producir,to produce,verb,,324,
+ejemplo,example,noun,m,325,
+amo,master,noun,m,326,"""owner"""
+rey,king,noun,m,327,
+cuarto,room,noun,m,328,"also ""quarter"" (fraction)"
+pesar,to weigh,verb,,329,"""a pesar de"" = despite"
+probar,to try,verb,,330,"""to taste, to prove"""
+bastar,to be enough,verb,,331,"""basta"" = that's enough!"
+decisión,decision,noun,f,332,
+control,control,noun,m,333,
+hospital,hospital,noun,m,334,
+marido,husband,noun,m,335,
+fuego,fire,noun,m,336,
+tema,topic,noun,m,337,ends in -a but masculine
+respuesta,answer,noun,f,338,
+nivel,level,noun,m,339,
+evitar,to avoid,verb,,340,
+estudio,study,noun,m,341,
+secreto,secret,noun,m,342,
+mensaje,message,noun,m,343,
+resultado,result,noun,m,344,
+error,error,noun,m,345,
+futuro,future,noun,m,346,
+compañero,companion,noun,m,347,"""classmate, colleague"""
+soler,to usually do,verb,,348,"modal verb with no direct English infinitive; ""suelo correr"" = I usually run"
+reconocer,to recognize,verb,,349,
+atención,attention,noun,f,350,
+zona,zone,noun,f,351,"""area"""
+vista,view,noun,f,352,"""sight"""
+escapar,to escape,verb,,353,
+cumplir,to fulfill,verb,,354,"also ""to turn (an age)"""
+edad,age,noun,f,355,
+comprender,to understand,verb,,356,
+mandar,to send,verb,,357,"also ""to order/command"""
+abogado,lawyer,noun,m,358,
+dirección,address,noun,f,359,"also ""direction"""
+partir,to leave,verb,,360,"also ""to split"""
+temer,to fear,verb,,361,
+alegrar,to make happy,verb,,362,reflexive alegrarse = to be glad
+fondo,bottom,noun,m,363,"also ""background, fund"""
+llorar,to cry,verb,,364,
+compañía,company,noun,f,365,"""companionship"" or ""business"""
+actuar,to act,verb,,366,
+proceso,process,noun,m,367,
+investigación,investigation,noun,f,368,"""research"""
+café,coffee,noun,m,369,
+duda,doubt,noun,f,370,
+preferir,to prefer,verb,,371,
+conducir,to drive,verb,,372,
+estado,state,noun,m,373,"""condition"""
+ropa,clothes,noun,f,374,"""clothing"", used only in singular"
+valor,value,noun,m,375,"also ""courage"""
+profesor,teacher,noun,m,376,"""professor"""
+reunión,meeting,noun,f,377,
+boca,mouth,noun,f,378,
+cámara,camera,noun,f,379,
+espacio,space,noun,m,380,
+imagen,image,noun,f,381,
+cargo,position,noun,m,382,"""charge"""
+caballero,gentleman,noun,m,383,
+cantar,to sing,verb,,384,
+posibilidad,possibility,noun,f,385,
+proteger,to protect,verb,,386,
+universidad,university,noun,f,387,
+sufrir,to suffer,verb,,388,
+golpear,to hit,verb,,389,
+abandonar,to abandon,verb,,390,
+consejo,advice,noun,m,391,
+asesino,murderer,noun,m,392,
+caminar,to walk,verb,,393,
+daño,damage,noun,m,394,"""harm"""
+sociedad,society,noun,f,395,
+base,base,noun,f,396,
+proyecto,project,noun,m,397,
+mesa,table,noun,f,398,
+paciente,patient,noun,m,399,common-gender noun
+crear,to create,verb,,400,
+dirigir,to direct,verb,,401,
+movimiento,movement,noun,m,402,
+maestro,teacher,noun,m,403,"""master"""
+recoger,to pick up,verb,,404,
+carrera,career,noun,f,405,"also ""race"""
+caballo,horse,noun,m,406,
+siglo,century,noun,m,407,
+perdón,forgiveness,noun,m,408,"""pardon""; ¡perdón! = sorry!"
+pena,sorrow,noun,f,409,"also ""penalty""; qué pena = what a shame"
+ocupar,to occupy,verb,,410,
+asesinar,to murder,verb,,411,
+banco,bank,noun,m,412,"also ""bench"""
+mayoría,majority,noun,f,413,
+miembro,member,noun,m,414,
+condición,condition,noun,f,415,
+efecto,effect,noun,m,416,
+volar,to fly,verb,,417,
+brazo,arm,noun,m,418,
+ministro,minister,noun,m,419,government official
+libertad,freedom,noun,f,420,
+asesinato,murder,noun,m,421,
+reunir,to gather,verb,,422,reflexive reunirse = to meet
+crecer,to grow,verb,,423,
+alcanzar,to reach,verb,,424,
+devolver,to return,verb,,425,"""to give back"""
+interés,interest,noun,m,426,
+animal,animal,noun,m,427,
+destruir,to destroy,verb,,428,
+sol,sun,noun,m,429,
+entregar,to hand over,verb,,430,"""to deliver"""
+color,color,noun,m,431,
+caja,box,noun,f,432,
+cliente,client,noun,m,433,"""customer""; common-gender"
+víctima,victim,noun,f,434,always feminine grammatically
+deseo,wish,noun,m,435,"""desire"""
+arte,art,noun,m,436,"masculine singular, feminine in plural ""las artes"""
+acompañar,to accompany,verb,,437,
+causa,cause,noun,f,438,
+cita,appointment,noun,f,439,"also ""quote"""
+trato,deal,noun,m,440,"""treatment"""
+demostrar,to demonstrate,verb,,441,"""to prove"""
+recuperar,to recover,verb,,442,
+merecer,to deserve,verb,,443,
+hotel,hotel,noun,m,444,
+estrella,star,noun,f,445,
+sexo,sex,noun,m,446,"""gender"""
+bailar,to dance,verb,,447,
+incluir,to include,verb,,448,
+dolor,pain,noun,m,449,
+mitad,half,noun,f,450,
+gusto,taste,noun,m,451,"also ""pleasure""; mucho gusto = nice to meet you"
+canción,song,noun,f,452,
+baño,bathroom,noun,m,453,
+objetivo,objective,noun,m,454,"""goal"""
+reír,to laugh,verb,,455,
+respecto,regard,noun,m,456,"mostly used in ""con respecto a"" (regarding)"
+salud,health,noun,f,457,
+sal,salt,noun,f,458,
+mente,mind,noun,f,459,
+suelo,floor,noun,m,460,"""ground"""
+cortar,to cut,verb,,461,
+posición,position,noun,f,462,
+medida,measure,noun,f,463,"""measurement"""
+especie,species,noun,f,464,"""kind, sort"""
+diferencia,difference,noun,f,465,
+formar,to form,verb,,466,
+precio,price,noun,m,467,
+pelo,hair,noun,m,468,
+luchar,to fight,verb,,469,
+opinión,opinion,noun,f,470,
+estudiar,to study,verb,,471,
+resolver,to resolve,verb,,472,"""to solve"""
+mercado,market,noun,m,473,
+elección,election,noun,f,474,"also ""choice"""
+interior,interior,noun,m,475,"""inside"""
+silencio,silence,noun,m,476,
+necesidad,need,noun,f,477,
+odio,hatred,noun,m,478,
+experiencia,experience,noun,f,479,
+actividad,activity,noun,f,480,
+guardar,to keep,verb,,481,"""to save"""
+droga,drug,noun,f,482,
+controlar,to control,verb,,483,
+accidente,accident,noun,m,484,
+club,club,noun,m,485,
+ejército,army,noun,m,486,
+mar,sea,noun,m,487,
+ataque,attack,noun,m,488,
+contacto,contact,noun,m,489,
+alma,soul,noun,f,490,"takes ""el"" in singular but feminine"
+soldado,soldier,noun,m,491,
+llave,key,noun,f,492,
+energía,energy,noun,f,493,
+barco,boat,noun,m,494,
+observar,to observe,verb,,495,
+juez,judge,noun,m,496,common-gender noun
+atacar,to attack,verb,,497,
+río,river,noun,m,498,
+tienda,store,noun,f,499,"also ""tent"""
+señalar,to point out,verb,,500,"""to indicate/signal"""

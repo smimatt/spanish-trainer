@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spanish Trainer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Español">
+<meta name="theme-color" content="#131f24">
+<style>
+:root {
+  --bg: #131f24;
+  --tile-bg: #1c2b32;
+  --tile-border: #2e4550;
+  --text: #eef2f4;
+  --text-dim: #9fb0b8;
+  --blue-border: #4aa8ff;
+  --blue-bg: rgba(74, 168, 255, 0.16);
+  --green-border: #3ddc84;
+  --green-bg: rgba(61, 220, 132, 0.18);
+  --red-border: #ff5a5a;
+  --red-bg: rgba(255, 90, 90, 0.18);
+}
+* { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+           env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+#app { max-width: 480px; margin: 0 auto; padding: 12px 16px 32px; }
+
+.app-header { display: flex; align-items: center; gap: 12px; padding-top: 8px; }
+.icon-btn {
+  background: none; border: none; color: var(--text-dim);
+  font-size: 28px; line-height: 1; cursor: pointer; padding: 4px 8px;
+}
+.progress-track { flex: 1; display: flex; gap: 4px; }
+.progress-segment { flex: 1; height: 6px; border-radius: 3px; background: var(--tile-border); }
+.progress-segment.filled { background: var(--green-border); }
+.round-counter { color: var(--text-dim); font-size: 14px; white-space: nowrap; }
+
+.title { text-align: center; font-size: 20px; font-weight: 600; margin: 24px 0 16px; }
+
+#loading-msg { text-align: center; color: var(--text-dim); padding: 40px 0; }
+
+.error-banner {
+  background: #3a1f1f; border: 1px solid var(--red-border); border-radius: 12px;
+  padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; margin-bottom: 16px;
+}
+.error-banner[hidden] { display: none; }
+.error-banner button {
+  background: var(--red-border); color: #fff; border: none; border-radius: 8px;
+  padding: 8px 14px; cursor: pointer; font-size: 14px; white-space: nowrap;
+}
+
+.board { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+.board[hidden] { display: none; }
+.column { display: flex; flex-direction: column; gap: 10px; }
+
+.tile {
+  min-height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 10px 8px;
+  border-radius: 16px;
+  border: 2px solid var(--tile-border);
+  background: var(--tile-bg);
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none; -webkit-user-select: none;
+  transition: background 150ms ease, border-color 150ms ease, opacity 300ms ease;
+}
+.tile--selected { border-color: var(--blue-border); background: var(--blue-bg); }
+.tile--correct { border-color: var(--green-border); background: var(--green-bg); }
+.tile--wrong { border-color: var(--red-border); background: var(--red-bg); }
+.tile--cleared {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 300ms ease, visibility 0s 300ms;
+}
+
+.summary { text-align: center; padding-top: 40px; }
+.summary p { color: var(--text-dim); }
+.summary button {
+  margin-top: 8px; padding: 12px 24px; border-radius: 12px; border: none;
+  background: var(--blue-border); color: #08202f; font-size: 16px; font-weight: 600;
+  cursor: pointer;
+}
+
+#settings { margin-top: 40px; border-top: 1px solid var(--tile-border); padding-top: 20px; }
+#settings h2 { font-size: 15px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; }
+#settings button {
+  background: var(--tile-bg); color: var(--text); border: 1px solid var(--tile-border);
+  border-radius: 10px; padding: 10px 14px; margin: 4px 6px 4px 0; cursor: pointer; font-size: 14px;
+}
+#last-exported { color: var(--text-dim); font-size: 13px; }
+#storage-warning { color: var(--text-dim); font-size: 12px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <header class="app-header">
+    <button id="exit-btn" class="icon-btn" type="button" aria-label="Exit">&times;</button>
+    <div class="progress-track" id="progress-track" aria-hidden="true"></div>
+    <div class="round-counter" id="round-counter">0/10</div>
+  </header>
+
+  <h1 class="title">Tap the matching pairs</h1>
+
+  <p id="loading-msg">Loading&hellip;</p>
+
+  <div id="error-banner" class="error-banner" hidden>
+    <span></span>
+    <button id="retry-btn" type="button">Retry</button>
+  </div>
+
+  <main id="board" class="board" hidden>
+    <div class="column" id="col-english"></div>
+    <div class="column" id="col-spanish"></div>
+  </main>
+
+  <section id="summary" class="summary" hidden>
+    <h2>Session complete</h2>
+    <p id="summary-stats"></p>
+    <button id="play-again-btn" type="button">Play Again</button>
+
+    <section id="settings">
+      <h2>Settings</h2>
+      <button id="export-btn" type="button">Export Progress</button>
+      <button id="import-btn" type="button">Import Progress</button>
+      <input type="file" id="import-input" accept="application/json" style="display:none">
+      <p id="last-exported"></p>
+      <p id="storage-warning">Clearing Safari history or website data will erase your progress. Export regularly.</p>
+    </section>
+  </section>
+
+</div>
+
+<script>
+'use strict';
+
+/* ---------------------------------------------------------------------
+ * Round builder (Change Set 3). Pure functions -- take words + a progress
+ * map and return a round.
+ * ------------------------------------------------------------------- */
+
+// 3A. Selection rule: split the active word pool into review / fresh / backfill.
+function classifyPools(words, progressWords) {
+  const review = [];
+  const fresh = [];
+  const backfill = [];
+  for (const w of words) {
+    const stat = progressWords[String(w.id)];
+    if (!stat) {
+      fresh.push(w);
+    } else if (stat.times_wrong > 0 && stat.consecutive_correct < 2) {
+      review.push(w);
+    } else {
+      backfill.push(w);
+    }
+  }
+  review.sort((a, b) =>
+    new Date(progressWords[a.id].last_seen_at) - new Date(progressWords[b.id].last_seen_at));
+  fresh.sort((a, b) => a.frequency_rank - b.frequency_rank);
+  backfill.sort((a, b) => {
+    const sa = progressWords[a.id], sb = progressWords[b.id];
+    if (sa.consecutive_correct !== sb.consecutive_correct) {
+      return sa.consecutive_correct - sb.consecutive_correct;
+    }
+    return new Date(sa.last_seen_at) - new Date(sb.last_seen_at);
+  });
+  return { review, fresh, backfill };
+}
+
+// 3B. The ambiguity guard. Reject a candidate that shares english_normalized
+// or spanish with a word already accepted into the round. Short round beats
+// an ambiguous one.
+function buildRound(words, progressWords, size = 5) {
+  const activeWords = words.filter(w => w.active);
+  const { review, fresh, backfill } = classifyPools(activeWords, progressWords);
+  const round = [];
+
+  function tryAdd(w) {
+    const clashes = round.some(r =>
+      r.english_normalized === w.english_normalized || r.spanish === w.spanish);
+    if (clashes) return false;
+    round.push(w);
+    return true;
+  }
+
+  let reviewTaken = 0;
+  for (const w of review) {
+    if (reviewTaken >= 2 || round.length >= size) break;
+    if (tryAdd(w)) reviewTaken++;
+  }
+  for (const w of fresh) {
+    if (round.length >= size) break;
+    tryAdd(w);
+  }
+  for (const w of backfill) {
+    if (round.length >= size) break;
+    tryAdd(w);
+  }
+
+  return round.map(w => ({
+    word_id: w.id,
+    spanish: w.spanish,
+    english: w.english,
+    english_normalized: w.english_normalized,
+  }));
+}
+
+// 3C. Shuffle the two columns independently, then guard against a tile
+// landing at the same row index as its own pair.
+function shuffle(array) {
+  const a = array.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildOrders(pairs) {
+  const ids = pairs.map(p => p.word_id);
+  if (ids.length <= 1) {
+    return { englishOrder: ids.slice(), spanishOrder: ids.slice() };
+  }
+  let englishOrder, spanishOrder, attempts = 0;
+  do {
+    englishOrder = shuffle(ids);
+    spanishOrder = shuffle(ids);
+    attempts++;
+  } while (englishOrder.some((id, i) => id === spanishOrder[i]) && attempts < 100);
+  return { englishOrder, spanishOrder };
+}
+
+function nextRound(words, progressWords, size = 5) {
+  const pairs = buildRound(words, progressWords, size);
+  const { englishOrder, spanishOrder } = buildOrders(pairs);
+  return { pairs, english_order: englishOrder, spanish_order: spanishOrder };
+}
+
+/* ---------------------------------------------------------------------
+ * Storage layer (Change Set 2). One localStorage key. Read once at
+ * startup; written back after each completed round (and at session
+ * boundaries), never after every tap.
+ * ------------------------------------------------------------------- */
+
+const STORAGE_KEY = 'spanishTrainer.progress';
+const LAST_EXPORTED_KEY = 'spanishTrainer.lastExportedAt';
+const SCHEMA_VERSION = 1;
+const ATTEMPT_CAP = 10000;
+
+function emptyProgress() {
+  return {
+    schema_version: SCHEMA_VERSION,
+    created_at: new Date().toISOString(),
+    words: {},
+    attempts: [],
+    sessions: [],
+    attempts_trimmed: 0,
+  };
+}
+
+// 2E. Corruption guard: never silently wipe unreadable data.
+function loadProgress(storage = window.localStorage) {
+  const raw = storage.getItem(STORAGE_KEY);
+  if (!raw) return emptyProgress();
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || typeof parsed.schema_version !== 'number') {
+      throw new Error('missing schema_version');
+    }
+    parsed.words = parsed.words || {};
+    parsed.attempts = parsed.attempts || [];
+    parsed.sessions = parsed.sessions || [];
+    parsed.attempts_trimmed = parsed.attempts_trimmed || 0;
+    return parsed;
+  } catch (err) {
+    const recoveryKey = `${STORAGE_KEY}.corrupt.${Date.now()}`;
+    storage.setItem(recoveryKey, raw);
+    storage.removeItem(STORAGE_KEY);
+    console.warn(
+      `Progress data was corrupt and could not be read. The old data was ` +
+      `preserved under "${recoveryKey}" and a fresh progress record was started.`
+    );
+    return emptyProgress();
+  }
+}
+
+function saveProgress(progressObj, storage = window.localStorage) {
+  storage.setItem(STORAGE_KEY, JSON.stringify(progressObj));
+}
+
+// 2B. Attempt log cap: keep the most recent 10,000, drop oldest first,
+// never trim silently.
+function recordAttempt(progressObj, { word_id, correct, response_ms }, ts = new Date().toISOString()) {
+  progressObj.attempts.push({ word_id, correct, response_ms, ts });
+  if (progressObj.attempts.length > ATTEMPT_CAP) {
+    const overflow = progressObj.attempts.length - ATTEMPT_CAP;
+    progressObj.attempts.splice(0, overflow);
+    progressObj.attempts_trimmed = (progressObj.attempts_trimmed || 0) + overflow;
+  }
+
+  const key = String(word_id);
+  const stat = progressObj.words[key] || {
+    times_seen: 0, times_correct: 0, times_wrong: 0, consecutive_correct: 0, last_seen_at: null,
+  };
+  stat.times_seen += 1;
+  if (correct) {
+    stat.times_correct += 1;
+    stat.consecutive_correct += 1;
+  } else {
+    stat.times_wrong += 1;
+    stat.consecutive_correct = 0;
+  }
+  stat.last_seen_at = ts;
+  progressObj.words[key] = stat;
+  return progressObj;
+}
+
+function recordSession(progressObj, session) {
+  progressObj.sessions.push(session);
+  return progressObj;
+}
+
+// 2D. Export / import. Import merges rather than overwrites.
+function serializeForExport(progressObj) {
+  return JSON.stringify(progressObj, null, 2);
+}
+
+function exportFilename(date = new Date()) {
+  return `spanish-trainer-progress-${date.toISOString().slice(0, 10)}.json`;
+}
+
+function triggerDownload(filename, text) {
+  const blob = new Blob([text], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function exportProgress(progressObj) {
+  triggerDownload(exportFilename(), serializeForExport(progressObj));
+}
+
+function mergeWordStat(a, b) {
+  if (!a) return { ...b };
+  if (!b) return { ...a };
+  const laterIsB = new Date(b.last_seen_at) > new Date(a.last_seen_at);
+  return {
+    times_seen: Math.max(a.times_seen, b.times_seen),
+    times_correct: a.times_correct + b.times_correct,
+    times_wrong: a.times_wrong + b.times_wrong,
+    consecutive_correct: laterIsB ? b.consecutive_correct : a.consecutive_correct,
+    last_seen_at: laterIsB ? b.last_seen_at : a.last_seen_at,
+  };
+}
+
+function mergeProgress(current, incoming) {
+  if (incoming.schema_version !== SCHEMA_VERSION) {
+    throw new Error(`Unsupported schema_version: ${incoming.schema_version}`);
+  }
+
+  const words = { ...current.words };
+  for (const [id, stat] of Object.entries(incoming.words || {})) {
+    words[id] = mergeWordStat(words[id], stat);
+  }
+
+  const attemptKey = att => `${att.word_id}|${att.ts}|${att.correct}|${att.response_ms}`;
+  const seen = new Set();
+  const attempts = [];
+  for (const att of [...current.attempts, ...(incoming.attempts || [])]) {
+    const key = attemptKey(att);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    attempts.push(att);
+  }
+  attempts.sort((a, b) => new Date(a.ts) - new Date(b.ts));
+
+  let attempts_trimmed = (current.attempts_trimmed || 0) + (incoming.attempts_trimmed || 0);
+  if (attempts.length > ATTEMPT_CAP) {
+    const overflow = attempts.length - ATTEMPT_CAP;
+    attempts.splice(0, overflow);
+    attempts_trimmed += overflow;
+  }
+
+  const sessionKey = s => `${s.started_at}|${s.ended_at}`;
+  const sessionSeen = new Set(current.sessions.map(sessionKey));
+  const sessions = [...current.sessions];
+  for (const s of (incoming.sessions || [])) {
+    const key = sessionKey(s);
+    if (!sessionSeen.has(key)) {
+      sessions.push(s);
+      sessionSeen.add(key);
+    }
+  }
+  sessions.sort((a, b) => new Date(a.started_at) - new Date(b.started_at));
+
+  return {
+    schema_version: SCHEMA_VERSION,
+    created_at: current.created_at < incoming.created_at ? current.created_at : incoming.created_at,
+    words,
+    attempts,
+    sessions,
+    attempts_trimmed,
+  };
+}
+
+function importProgressFromText(current, text) {
+  const incoming = JSON.parse(text);
+  return mergeProgress(current, incoming);
+}
+
+/* ---------------------------------------------------------------------
+ * Self-check -- the Change Set 3 / 2 test suites, run silently on every
+ * load as a regression guard. Failures log loudly to the console;
+ * nothing renders on the real screen. Rerun any time from the console
+ * with window.runAllTests().
+ * ------------------------------------------------------------------- */
+
+function simulateSession(words, rounds, size = 5) {
+  const progress = {};
+  const history = [];
+  const base = Date.now();
+  for (let r = 0; r < rounds; r++) {
+    const pairs = buildRound(words, progress, size);
+    history.push(pairs);
+    pairs.forEach((p, i) => {
+      const key = String(p.word_id);
+      const existing = progress[key] || {
+        times_seen: 0, times_correct: 0, times_wrong: 0,
+        consecutive_correct: 0, last_seen_at: null,
+      };
+      existing.times_seen += 1;
+      existing.times_correct += 1;
+      existing.consecutive_correct += 1;
+      existing.last_seen_at = new Date(base + r * 1000 + i).toISOString();
+      progress[key] = existing;
+    });
+  }
+  return history;
+}
+
+function runRoundBuilderTests(words) {
+  const results = [];
+  const check = (name, pass, detail) => results.push({ name, pass, detail });
+
+  const history = simulateSession(words, 20, 5);
+  let dupNorm = 0, dupSpanish = 0;
+  history.forEach(pairs => {
+    const norms = pairs.map(p => p.english_normalized);
+    const spanishes = pairs.map(p => p.spanish);
+    if (new Set(norms).size !== norms.length) dupNorm++;
+    if (new Set(spanishes).size !== spanishes.length) dupSpanish++;
+  });
+  check('20 rounds: zero duplicate english_normalized', dupNorm === 0, `${dupNorm} of 20 had a duplicate`);
+  check('20 rounds: zero duplicate spanish', dupSpanish === 0, `${dupSpanish} of 20 had a duplicate`);
+
+  const collisionSpanish = ['salir', 'dejar', 'partir', 'saber', 'conocer', 'ser', 'estar'];
+  const collisionPool = words.filter(w => collisionSpanish.includes(w.spanish));
+  const collisionRound = buildRound(collisionPool, {}, 5);
+  const collisionNorms = collisionRound.map(p => p.english_normalized);
+  check('Force-test: restricted pool returns a short, unambiguous round',
+    collisionRound.length < 5 && new Set(collisionNorms).size === collisionNorms.length,
+    `round length ${collisionRound.length}`);
+
+  let alignedHits = 0;
+  for (let i = 0; i < 50; i++) {
+    const { english_order, spanish_order } = nextRound(words, {}, 5);
+    if (english_order.some((id, idx) => id === spanish_order[idx])) alignedHits++;
+  }
+  check('No tile at the same row index as its pair (50 trials)', alignedHits === 0, `${alignedHits} hits`);
+
+  const firstRound = buildRound(words, {}, 5);
+  const activeSorted = words.filter(w => w.active).sort((a, b) => a.frequency_rank - b.frequency_rank);
+  const expectedPicks = [];
+  for (const w of activeSorted) {
+    if (expectedPicks.length >= 5) break;
+    const clash = expectedPicks.some(p =>
+      p.english_normalized === w.english_normalized || p.spanish === w.spanish);
+    if (!clash) expectedPicks.push(w);
+  }
+  const expectedIds = expectedPicks.map(w => w.id).sort();
+  const actualIds = firstRound.map(p => p.word_id).sort();
+  check('First round pulls the lowest frequency_rank words (guard-aware)',
+    JSON.stringify(expectedIds) === JSON.stringify(actualIds), `expected ${expectedIds}, got ${actualIds}`);
+
+  const byIndex = i => activeSorted[i];
+  const missed1 = byIndex(99);
+  const missed2 = byIndex(199);
+  const reviewProgress = {
+    [String(missed1.id)]: { times_wrong: 1, times_correct: 0, times_seen: 1, consecutive_correct: 0, last_seen_at: '2020-01-01T00:00:00Z' },
+    [String(missed2.id)]: { times_wrong: 2, times_correct: 1, times_seen: 3, consecutive_correct: 1, last_seen_at: '2020-01-02T00:00:00Z' },
+  };
+  const reviewRound = buildRound(words, reviewProgress, 5);
+  const reviewIds = reviewRound.map(p => p.word_id);
+  check('Missed words resurface via the review pool',
+    reviewIds.includes(missed1.id) && reviewIds.includes(missed2.id), `${reviewIds}`);
+
+  return results;
+}
+
+function makeMockStorage() {
+  const map = new Map();
+  return {
+    getItem: k => (map.has(k) ? map.get(k) : null),
+    setItem: (k, v) => map.set(k, v),
+    removeItem: k => map.delete(k),
+    _map: map,
+  };
+}
+
+function runStorageTests() {
+  const results = [];
+  const check = (name, pass, detail) => results.push({ name, pass, detail });
+
+  let p = emptyProgress();
+  for (let i = 0; i < 4; i++) {
+    p = recordAttempt(p, { word_id: 7, correct: i % 2 === 0, response_ms: 1000 + i });
+  }
+  const attemptsForWord = p.attempts.filter(a => a.word_id === 7).length;
+  check('times_seen equals the attempt count for that word',
+    p.words['7'].times_seen === attemptsForWord && attemptsForWord === 4, `${p.words['7'].times_seen}/${attemptsForWord}`);
+
+  let capProgress = emptyProgress();
+  for (let i = 0; i < ATTEMPT_CAP + 5; i++) {
+    capProgress = recordAttempt(
+      capProgress, { word_id: 1, correct: true, response_ms: 500 },
+      new Date(2020, 0, 1, 0, 0, i).toISOString());
+  }
+  check('Attempt log caps at 10,000 and records the trim count',
+    capProgress.attempts.length === ATTEMPT_CAP && capProgress.attempts_trimmed === 5,
+    `length=${capProgress.attempts.length}, trimmed=${capProgress.attempts_trimmed}`);
+
+  const corruptStorage = makeMockStorage();
+  corruptStorage.setItem(STORAGE_KEY, '{not valid json');
+  const recovered = loadProgress(corruptStorage);
+  const recoveryKeys = [...corruptStorage._map.keys()].filter(k => k.startsWith(`${STORAGE_KEY}.corrupt.`));
+  check('Corrupt data starts fresh but is preserved under a recovery key',
+    Object.keys(recovered.words).length === 0 && recoveryKeys.length === 1 &&
+      corruptStorage.getItem(STORAGE_KEY) === null,
+    `recovery keys: ${recoveryKeys.join(', ')}`);
+
+  let original = emptyProgress();
+  original = recordAttempt(original, { word_id: 10, correct: true, response_ms: 900 });
+  original = recordAttempt(original, { word_id: 20, correct: false, response_ms: 1200 });
+  original = recordSession(original,
+    { started_at: '2026-01-01T00:00:00Z', ended_at: '2026-01-01T00:10:00Z', rounds_completed: 10 });
+  const restored = importProgressFromText(emptyProgress(), serializeForExport(original));
+  check('Export -> clear -> import restores progress intact',
+    JSON.stringify(restored.words) === JSON.stringify(original.words) &&
+      restored.attempts.length === original.attempts.length &&
+      restored.sessions.length === original.sessions.length,
+    'compared words/attempts/sessions');
+
+  let newer = emptyProgress();
+  newer = recordAttempt(newer, { word_id: 5, correct: true, response_ms: 800 }, '2026-02-01T00:00:00Z');
+  newer = recordAttempt(newer, { word_id: 5, correct: true, response_ms: 700 }, '2026-02-02T00:00:00Z');
+  let older = emptyProgress();
+  older = recordAttempt(older, { word_id: 5, correct: true, response_ms: 850 }, '2026-01-01T00:00:00Z');
+  older = recordAttempt(older, { word_id: 8, correct: false, response_ms: 2000 }, '2026-01-02T00:00:00Z');
+  const merged = mergeProgress(newer, older);
+  check('Importing an older file onto newer progress loses nothing',
+    merged.words['5'].times_seen >= newer.words['5'].times_seen && !!merged.words['8'] &&
+      merged.attempts.length >= newer.attempts.length,
+    `word5 times_seen=${merged.words['5'].times_seen}, word8 present=${!!merged.words['8']}`);
+
+  return results;
+}
+
+function selfCheck(words) {
+  const results = [...runRoundBuilderTests(words), ...runStorageTests()];
+  const failures = results.filter(r => !r.pass);
+  if (failures.length) {
+    console.error(`Self-check: ${failures.length} of ${results.length} checks failed.`, failures);
+  } else {
+    console.log(`Self-check: all ${results.length} checks passed.`);
+  }
+  return results;
+}
+
+/* ---------------------------------------------------------------------
+ * Interface (Change Set 4). The real board and game loop.
+ * ------------------------------------------------------------------- */
+
+const SESSION_GOAL = 10;
+const ROUND_SIZE = 5;
+
+let ALL_WORDS = [];
+let progress = null;
+let session = null;
+let sessionStats = { correctCount: 0, totalCount: 0, wordsSeen: new Set() };
+let currentRound = null;
+let clearedIds = new Set();
+let selection = null; // { wordId, column, startTime }
+let busy = false;
+
+function showErrorBanner(message) {
+  document.getElementById('loading-msg').hidden = true;
+  document.getElementById('board').hidden = true;
+  const banner = document.getElementById('error-banner');
+  banner.querySelector('span').textContent = message;
+  banner.hidden = false;
+}
+
+function hideErrorBanner() {
+  document.getElementById('error-banner').hidden = true;
+}
+
+function renderProgressBar() {
+  const track = document.getElementById('progress-track');
+  track.innerHTML = '';
+  for (let i = 0; i < SESSION_GOAL; i++) {
+    const seg = document.createElement('div');
+    seg.className = 'progress-segment' + (i < session.rounds_completed ? ' filled' : '');
+    track.appendChild(seg);
+  }
+  document.getElementById('round-counter').textContent = `${session.rounds_completed}/${SESSION_GOAL}`;
+}
+
+function tileEl(wordId, column) {
+  return document.querySelector(`.tile[data-word-id="${wordId}"][data-column="${column}"]`);
+}
+
+function clearSelectionVisual() {
+  const el = document.querySelector('.tile--selected');
+  if (el) el.classList.remove('tile--selected');
+}
+
+function makeTile(wordId, column, text) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'tile';
+  btn.textContent = text;
+  btn.dataset.wordId = String(wordId);
+  btn.dataset.column = column;
+  btn.addEventListener('click', onTileClick);
+  return btn;
+}
+
+function renderBoard(round) {
+  currentRound = round;
+  clearedIds = new Set();
+  selection = null;
+  busy = false;
+
+  const englishCol = document.getElementById('col-english');
+  const spanishCol = document.getElementById('col-spanish');
+  englishCol.innerHTML = '';
+  spanishCol.innerHTML = '';
+
+  const byId = new Map(round.pairs.map(p => [p.word_id, p]));
+  round.english_order.forEach(id => {
+    englishCol.appendChild(makeTile(id, 'english', byId.get(id).english));
+  });
+  round.spanish_order.forEach(id => {
+    spanishCol.appendChild(makeTile(id, 'spanish', byId.get(id).spanish));
+  });
+
+  document.getElementById('board').hidden = false;
+}
+
+function onTileClick(event) {
+  if (busy) return;
+  const el = event.currentTarget;
+  const wordId = Number(el.dataset.wordId);
+  const column = el.dataset.column;
+
+  if (!selection) {
+    clearSelectionVisual();
+    el.classList.add('tile--selected');
+    selection = { wordId, column, startTime: performance.now() };
+    return;
+  }
+
+  if (selection.column === column) {
+    if (selection.wordId === wordId) {
+      el.classList.remove('tile--selected');
+      selection = null;
+    } else {
+      clearSelectionVisual();
+      el.classList.add('tile--selected');
+      selection = { wordId, column, startTime: performance.now() };
+    }
+    return;
+  }
+
+  // Opposite column: commit the attempt.
+  const firstEl = tileEl(selection.wordId, selection.column);
+  const responseMs = Math.round(performance.now() - selection.startTime);
+  const isMatch = selection.wordId === wordId;
+  const committedWordId = selection.wordId;
+  selection = null;
+  busy = true;
+  clearSelectionVisual();
+
+  recordAttempt(progress, { word_id: committedWordId, correct: isMatch, response_ms: responseMs });
+  sessionStats.totalCount += 1;
+  sessionStats.wordsSeen.add(committedWordId);
+  if (isMatch) sessionStats.correctCount += 1;
+
+  if (isMatch) {
+    firstEl.classList.add('tile--correct');
+    el.classList.add('tile--correct');
+    setTimeout(() => {
+      firstEl.classList.remove('tile--correct');
+      el.classList.remove('tile--correct');
+      firstEl.classList.add('tile--cleared');
+      el.classList.add('tile--cleared');
+      clearedIds.add(wordId);
+      busy = false;
+      if (clearedIds.size >= currentRound.pairs.length) {
+        onRoundCleared();
+      }
+    }, 300);
+  } else {
+    firstEl.classList.add('tile--wrong');
+    el.classList.add('tile--wrong');
+    setTimeout(() => {
+      firstEl.classList.remove('tile--wrong');
+      el.classList.remove('tile--wrong');
+      busy = false;
+    }, 600);
+  }
+}
+
+function onRoundCleared() {
+  session.rounds_completed += 1;
+  saveProgress(progress);
+  renderProgressBar();
+  if (session.rounds_completed >= SESSION_GOAL) {
+    setTimeout(finishSession, 500);
+  } else {
+    setTimeout(startRound, 500);
+  }
+}
+
+function startRound() {
+  const round = nextRound(ALL_WORDS, progress.words, ROUND_SIZE);
+  if (round.pairs.length === 0) {
+    showErrorBanner("Couldn't build a round from the word list. Retry.");
+    return;
+  }
+  renderBoard(round);
+}
+
+function finishSession() {
+  if (!session.ended_at) {
+    session.ended_at = new Date().toISOString();
+    recordSession(progress, session);
+  }
+  saveProgress(progress);
+
+  document.getElementById('board').hidden = true;
+  document.querySelector('.title').hidden = true;
+  const accuracy = sessionStats.totalCount
+    ? Math.round((sessionStats.correctCount / sessionStats.totalCount) * 100)
+    : 0;
+  document.getElementById('summary-stats').textContent =
+    `Rounds: ${session.rounds_completed} · Words seen: ${sessionStats.wordsSeen.size} · Accuracy: ${accuracy}%`;
+  document.getElementById('summary').hidden = false;
+  renderLastExported();
+}
+
+function startSession() {
+  session = { started_at: new Date().toISOString(), rounds_completed: 0 };
+  sessionStats = { correctCount: 0, totalCount: 0, wordsSeen: new Set() };
+  document.getElementById('summary').hidden = true;
+  document.querySelector('.title').hidden = false;
+  hideErrorBanner();
+  renderProgressBar();
+  startRound();
+}
+
+function renderLastExported() {
+  const el = document.getElementById('last-exported');
+  const iso = localStorage.getItem(LAST_EXPORTED_KEY);
+  if (!iso) {
+    el.textContent = 'Last exported: never';
+    el.style.color = '#c0392b';
+    return;
+  }
+  const date = new Date(iso);
+  const days = (Date.now() - date.getTime()) / 86400000;
+  el.textContent = `Last exported: ${date.toLocaleDateString()}`;
+  el.style.color = days > 14 ? '#b8860b' : '';
+}
+
+document.getElementById('exit-btn').addEventListener('click', () => {
+  if (!session) return;
+  finishSession();
+});
+
+document.getElementById('play-again-btn').addEventListener('click', startSession);
+
+document.getElementById('retry-btn').addEventListener('click', loadWords);
+
+document.getElementById('export-btn').addEventListener('click', () => {
+  exportProgress(progress);
+  localStorage.setItem(LAST_EXPORTED_KEY, new Date().toISOString());
+  renderLastExported();
+});
+
+document.getElementById('import-btn').addEventListener('click', () => {
+  document.getElementById('import-input').click();
+});
+
+document.getElementById('import-input').addEventListener('change', (event) => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      progress = importProgressFromText(progress, reader.result);
+      saveProgress(progress);
+      alert('Progress imported and merged.');
+    } catch (err) {
+      alert(`Import failed: ${err.message}`);
+    }
+  };
+  reader.readAsText(file);
+});
+
+window.addEventListener('beforeunload', () => {
+  if (progress) saveProgress(progress);
+});
+
+function loadWords() {
+  hideErrorBanner();
+  document.getElementById('loading-msg').hidden = false;
+  fetch('words.json')
+    .then(res => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    })
+    .then(data => {
+      ALL_WORDS = data.words;
+      progress = loadProgress();
+
+      window.RT = { buildRound, nextRound, classifyPools, buildOrders, words: ALL_WORDS };
+      window.ST = {
+        loadProgress, saveProgress, recordAttempt, recordSession,
+        exportProgress, importProgressFromText, mergeProgress, emptyProgress,
+      };
+      window.runAllTests = () => selfCheck(ALL_WORDS);
+      selfCheck(ALL_WORDS);
+
+      document.getElementById('loading-msg').hidden = true;
+      startSession();
+    })
+    .catch(err => {
+      console.error('Failed to load words.json', err);
+      showErrorBanner("Couldn't load words. Retry.");
+    });
+}
+
+loadWords();
+
+// 5C/5D. Register the offline cache. Registration failing (e.g. the page
+// was opened as a bare file:// during development) must never block the
+// app itself from loading and playing.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch((err) => {
+      console.warn('Service worker registration failed (expected under file://):', err);
+    });
+  });
+}
+</script>
+</body>
+</html>
